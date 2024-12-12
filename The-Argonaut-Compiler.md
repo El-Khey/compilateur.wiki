@@ -71,16 +71,31 @@ For each lexeme found, our lexer insert it into the **Lexeme Table**. For exampl
 
 ### Syntax Analysis
 
-The next stage of the compilation process is syntax analysis, which involves parsing the token stream to ensure that it conforms to the grammar of the Argonaut language. In our case, **Bison** (a parser generator based on yacc) is used to define the context-free grammar of Argonaut. The syntax analyzer checks if the token stream matches this grammar. 
+The next stage of the compilation process is syntax analysis, which involves parsing the token stream to ensure that it conforms to the grammar of the Argonaut language. In our case, **Bison** ([learn about bison](https://thiagoh.github.io/bison/)) is used to define the grammar of Argonaut. 
+
+
+We define the grammar rules in the `src/parser/grammar.y` file. Here is an example of a rule:
+
+```ts
+variable_declaration: VARIABLE IDENTIFIER TWO_POINTS type SEMICOLON { 
+                        declaration_variable_start($2, $4);
+                        $$ = construct_node(A_VARIABLE_DECLARATION, $2, find_declaration_index($4));
+                    }
+;
+```
+
+The rules defined in the grammar file specify the structure of valid Argonaut programs. The parser uses these rules to build an abstract syntax tree (AST) that represents the program's structure and fill the **Symbol Tables** with the necessary information.
 
 ```mermaid
 graph LR
     A[Token Stream] --> B[Syntax Analysis]
-    B --> C[Parse Tree]
+    B --> C[Abstract Syntax Tree]
+    B --> E[Symbol Tables]
+    C --> D[Semantic Analysis]
 ```
 
-For example, consider the following Argonaut code snippet:
+During the Syntax Analysis phase, the parser constructs the AST by following the grammar rules and checks for syntax errors. But it also checks for semantic errors, such as type mismatches, undeclared variables, and other issues that cannot be detected during lexical analysis.
 
-```js
-var x := 10;
-```
+> [!NOTE]\
+> For more details on how the Symbol Tables are managed and stored, refer to the [Symbol Tables](https://github.com/El-Khey/compilateur/wiki/Symbol-Table) documentation.
+> For more details on how the AST is constructed, refer to the [Abstract Syntax Tree](https://github.com/El-Khey/compilateur/wiki/Abstract-Syntax-Tree) documentation.
