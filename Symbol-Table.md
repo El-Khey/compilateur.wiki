@@ -4,7 +4,7 @@ The **Symbol Tables** are essential data structures used in the Argonaut compile
 
 ## Lexeme Table
 
-The **Lexeme Table** is a fundamental data structure used in the lexical analysis phase of the Argonaut compiler. It is responsible for storing all the lexemes (keywords, identifiers, operators, etc.) that are found in the source code. The structure of the lexeme table ensures efficient lexeme insertion, retrieval, and collision handling.
+The **Lexeme Table** is a fundamental data structure used in the lexical analysis phase of the Argonaut compiler. It is responsible for storing all the lexemes (identifiers, strings, etc.) that are found in the source code. The structure of the lexeme table ensures efficient lexeme insertion, retrieval, and collision handling.
 
 ### Structure and Functionality
 

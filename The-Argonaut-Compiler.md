@@ -52,11 +52,7 @@ Here is an example of a token definition:
 "func"                          { error.column += yyleng; return FUNCTION; }
 ```
 
-#### Lexeme Table
-
-The lexeme table is a data structure that stores all the lexemes found in the source code. It is used to keep track of the lexemes and will be used in the next stages of the compilation process. The lexeme table is implemented as a linked list of lexeme.
-
-[More]()
+For more details on how lexemes are managed and stored, refer to the [Lexeme Table](Symbol-Table.md#lexeme-table) documentation.
 
 
 ### Syntax Analysis
