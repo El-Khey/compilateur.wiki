@@ -1,8 +1,8 @@
-## The Argonaut Compiler
+# The Argonaut Compiler
 
 The **Argonaut Compiler** is responsible for translating source code written in the Argonaut language into an intermediate form that can be executed on the Argonaut Virtual Machine. The compilation process involves several distinct stages that ensure the code is syntactically correct, semantically valid, and ready for execution. Below is an overview of these stages.
 
-### Compilation Stages
+## Compilation Stages
 
 ```mermaid
 graph LR
@@ -13,12 +13,11 @@ graph LR
 
 The diagram above illustrates the flow of the Argonaut compiler. Each stage of the compilation process plays a critical role in ensuring that the source code is correctly transformed into an intermediate form. The process starts with lexical analysis, moves through syntax and semantic analysis, and concludes with the generation of intermediate code ready for execution on the Argonaut Virtual Machine.
 
-
-### Lexical Analysis
+## Lexical Analysis
 
 The first stage of the compilation process is lexical analysis, which involves breaking the source code into tokens. These tokens represent the smallest units of the language, such as keywords, identifiers, literals, and operators. The lexical analyzer scans the source code character by character, identifying and categorizing each token based on predefined rules. The resulting token stream is then passed to the next stage for further processing.
 
-```mermaid	
+```mermaid
 graph LR
     A[Source Code] --> B[Lexical Analysis]
     B --> C[Token Stream]
@@ -39,7 +38,7 @@ The lexical analyzer would break this code into the following tokens:
 
 The resulting token stream would be:
 
-```
+```txt
 var, x, :=, 10, ;
 ```
 
@@ -64,15 +63,12 @@ For each lexeme found, our lexer insert it into the **Lexeme Table**. For exampl
 }
 ```
 
-
 > [!NOTE]\
 > For more details on how lexemes are managed and stored, refer to the [Lexeme Table](https://github.com/El-Khey/compilateur/wiki/Symbol-Table#lexeme-table) documentation.
 
+## Syntax Analysis
 
-### Syntax Analysis
-
-The next stage of the compilation process is syntax analysis, which involves parsing the token stream to ensure that it conforms to the grammar of the Argonaut language. In our case, **Bison** ([learn about bison](https://thiagoh.github.io/bison/)) is used to define the grammar of Argonaut. 
-
+The next stage of the compilation process is syntax analysis, which involves parsing the token stream to ensure that it conforms to the grammar of the Argonaut language. In our case, **Bison** ([learn about bison](https://thiagoh.github.io/bison/)) is used to define the grammar of Argonaut.
 
 We define the grammar rules in the `src/parser/grammar.y` file. Here is an example of a rule:
 
@@ -110,9 +106,9 @@ graph LR
     B --> C[Intermediate Representation]
 ```
 
-This is the last step before generating the intermediate representation of the program. 
+This is the last step before generating the intermediate representation of the program.
 
-All the semantic checks are done in the `src/semantic_analysis/` folder. 
+All the semantic checks are done in the `src/semantic_analysis/` folder.
 Let's take an example of a semantic check:
 
 ```c
@@ -169,20 +165,12 @@ x := my_func();
 The assignment `x := my_func();` involves several semantic checks:
 
 1. **Variable Declaration Check**: Ensure that the variable `x` is declared before being used.
-
 2. **Function Declaration Check**: Ensure that the function `my_func` is declared before being called.
-
 3. **Function Parameter Check**: Ensure that the function `my_func` is called with the correct number and type of parameters.
-
 4. **Type Compatibility Check**: Ensure that the return type of `my_func` is compatible with the type of `x`.
-
 5. **Variable Assignment Check**: Ensure that the variable `x` is assigned a valid value.
 
-The declaration of `x` and `my_func` is checked against the *Declaration Table* to verify their existence and type. 
-
-Then the check of the type compatibility between the return type of `my_func` and the type of `x` is done by comparing the types.
-
-The type of the `x` variable is retrieved from the *Declaration Table*, as the type if a variable is a stored inside the *Description* column of the declaration. 
+The declaration of `x` and `my_func` is checked against the *Declaration Table* to verify their existence and type. Then the check of the type compatibility between the return type of `my_func` and the type of `x` is done by comparing the types. The type of the `x` variable is retrieved from the *Declaration Table*, as the type if a variable is a stored inside the *Description* column of the declaration.
 
 For the function `my_func`, the return type is stored in the *Representation* table, so we need a little more work to retrieve it.
 
@@ -203,7 +191,7 @@ int resolve_func_proc_return_type(Node *function_call) {
 This function retrieves the return type of a function or a procedure by using the *Declaration Table* and the *Representation Table*. For the functions the *Description* column of the *Declaration Table* stores the index of the *Representation Table* that contains the return type of the function.
 
 > [!NOTE]\
-> For more details on how the semantic analysis is performed, refer to the [Semantic Analysis](https://github.com/El-Khey/compilateur/wiki/Semantic Analysis) documentation.
+> For more details on how the semantic analysis is performed, refer to the [Semantic Analysis](https://github.com/El-Khey/compilateur/wiki/Semantic-Analysis) documentation.
 
 ### Code Generation
 
