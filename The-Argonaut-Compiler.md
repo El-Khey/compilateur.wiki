@@ -52,7 +52,21 @@ Here is an example of a token definition:
 "func"                          { error.column += yyleng; return FUNCTION; }
 ```
 
-For more details on how lexemes are managed and stored, refer to the [Lexeme Table](Symbol-Table.md#lexeme-table) documentation.
+This first step also involves storing the lexemes in the **Lexeme Table** for later reference during the compilation process. The **Lexeme Table** is a data structure that stores all the lexemes (identifiers, strings, etc.) found in the source code. It facilitates efficient lexeme insertion, retrieval, and collision handling.
+
+For each lexeme found, our lexer insert it into the **Lexeme Table**. For example the identifiers are inserted thanks to our lexical rules:
+
+```c
+{letter}+({letter}|{number}|"_"|"-")* {
+    yylval.lexicographic_index = insert_lexeme(yytext);
+    error.column += yyleng;
+    return IDENTIFIER;
+}
+```
+
+
+> [!NOTE]\
+> For more details on how lexemes are managed and stored, refer to the [Lexeme Table](Symbol-Table.md#lexeme-table) documentation.
 
 
 ### Syntax Analysis
