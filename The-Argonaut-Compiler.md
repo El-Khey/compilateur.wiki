@@ -66,7 +66,7 @@ For each lexeme found, our lexer insert it into the **Lexeme Table**. For exampl
 
 
 > [!NOTE]\
-> For more details on how lexemes are managed and stored, refer to the [Lexeme Table](Symbol-Table.md#lexeme-table) documentation.
+> For more details on how lexemes are managed and stored, refer to the [Lexeme Table](https://github.com/El-Khey/compilateur/wiki/Symbol-Table#lexeme-table) documentation.
 
 
 ### Syntax Analysis
