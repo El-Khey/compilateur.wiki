@@ -52,29 +52,10 @@ var ab : int;
 var ba : float;
 ```
 
-We will have the following entries in the **Lexeme Table** 
+We will have the following entries in the **Lexeme Table** and **Hash Table**:
 
+![LexemeTable](https://github.com/user-attachments/assets/b0aa6408-0521-4a90-8a28-0b82f9508be8)
 
-| **Index** | **Lexeme** | **Length** | **Next** |
-|-----------|------------|------------|----------|
-| 0         | int      | 3          | -1       |
-| 1         | float    | 5          | -1       |
-| 2         | bool     | 4          | -1       |
-| 3         | char     | 4          | -1       |
-| 4         | ab       | 2          | 5        |
-| 5         | ba       | 2          | -1       |
-
-
-And the corresponding entries in the **Hash Table** would be:
-
-
-| **Hash** | **Lexicographic Index** |
-|----------|-------------------------|
-| 3        | 5                       |
-| 11       | 0                       |
-| 12       | 2                       |
-| 22       | 1                       |
-| 30       | 3                       |
 
 ### Link between Lexeme and Hash Table:
 
